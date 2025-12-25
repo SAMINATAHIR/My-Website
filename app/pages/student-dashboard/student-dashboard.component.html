@@ -1,0 +1,52 @@
+<div class="student-dashboard">
+  <h2 class="welcome">Welcome, {{ studentName }}</h2>
+
+  <!-- LISTENING -->
+  <div class="section" *ngIf="listeningTests.length > 0">
+    <h3>Listening Tests</h3>
+    <div class="grid">
+      <div class="test-card" *ngFor="let test of listeningTests">
+        <h4>{{ test.name }}</h4>
+        <p>Total Marks: {{ test.totalMarks }}</p>
+        <p>Time / Question: {{ test.timePerQuestion || test.duration }} sec</p>
+        <button (click)="startTest(test.id)">Start Test</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- READING -->
+  <div class="section" *ngIf="readingTests.length > 0">
+    <h3>Reading Tests</h3>
+    <div class="grid">
+      <div class="test-card" *ngFor="let test of readingTests">
+        <h4>{{ test.name }}</h4>
+        <p>Total Marks: {{ test.totalMarks }}</p>
+        <p>Time / Question: {{ test.timePerQuestion || test.duration }} sec</p>
+        <button (click)="startTest(test.id)">Start Test</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WRITING -->
+  <div class="section" *ngIf="writingTests.length > 0">
+    <h3>Writing Tests</h3>
+    <div class="grid">
+      <div class="test-card" *ngFor="let test of writingTests">
+        <h4>{{ test.name }}</h4>
+        <p>Total Marks: {{ test.totalMarks }}</p>
+        <button (click)="startTest(test.id)">Start Test</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPEAKING -->
+  <div class="section" *ngIf="speakingTests.length > 0">
+    <h3>Speaking Tests</h3>
+    <div class="grid">
+      <div class="test-card" *ngFor="let test of speakingTests">
+        <h4>{{ test.name }}</h4>
+        <button (click)="startTest(test.id)">Start Test</button>
+      </div>
+    </div>
+  </div>
+</div>
